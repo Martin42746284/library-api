@@ -8,7 +8,7 @@ const getAllBorrows = async (req, res) => {
         res.json({
             success: true,
             data: borrows,
-            message: 'The list of borrows'
+            message: 'List of current borrows'
         });
     } catch (error) {
         res.status(500).json({ message: 'Server error', error });

@@ -7,7 +7,7 @@ const getAllBorrows = async () => {
 }
 
 //Enregistrer un nouvel emprunt (le borrow est créé avec returned_at = null, et la date d'emprunt est définie à la date actuelle)
-const createBorrow = async (user_name, book_id, borrowed_at, returned_at) => {
+const createBorrow = async (user_name, book_id) => {
     const res = await db.query(
         'INSERT INTO borrows (user_name, book_id, borrowed_at, returned_at) VALUES ($1, $2, CURRENT_TIMESTAMP, NULL) RETURNING *',
         [user_name, book_id]
